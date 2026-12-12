@@ -1,81 +1,94 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="./v4/" />
     <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
-    <title>Chicken Cross 3.1</title>
-    <meta name="theme-color" content="#191127" />
-    <meta
-      name="description"
-      content="Hop across four colorful worlds in Chicken Cross 3.1. Play arcade or try today's course offline."
-    />
-    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Chicken Cross 4.0 | Coastal Chaos</title>
+    <meta name="theme-color" content="#051e29" />
+    <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="icon" href="icon.png" />
     <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="preload" href="../art/anton.woff2" as="font" crossorigin />
+    <link
+      rel="preload"
+      href="../art/barlow-condensed.woff2"
+      as="font"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../art/permanent-marker.woff2"
+      as="font"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <canvas aria-label="3D crossing course"></canvas>
+    <canvas id="world"></canvas><canvas id="lite"></canvas
+    ><canvas id="fx"></canvas>
     <header>
-      <div class="stat" title="Best score">
-        <i data-icon="cup"></i><span id="record">0</span>
+      <div class="chip" title="Best points">
+        <i data-icon="cup"></i><span id="best">0</span>
       </div>
-      <div class="stat" title="Coins">
-        <i data-icon="coin"></i><span id="wallet">0</span>
+      <div class="chip" title="Coins">
+        <i data-icon="coin"></i><span id="cash">0</span>
       </div>
       <div class="space"></div>
-      <button id="audio" aria-label="Mute sound"></button>
-      <button id="help" aria-label="How to play">?</button>
+      <button id="audio" aria-label="Sound"></button
+      ><button id="settings" aria-label="Settings" data-icon="gear"></button>
       <button
         id="camera"
-        aria-label="Change camera"
         hidden
+        aria-label="Switch camera"
         data-icon="camera"
-      ></button>
-      <button id="pause" aria-label="Pause" hidden data-icon="pause"></button>
+      ></button
+      ><button id="pause" hidden aria-label="Pause" data-icon="pause"></button>
     </header>
-    <section id="home">
-      <div class="main">
-        <h1>
-          <span>CHICKEN</span><span>CROSS</span><b>3.1</b><em>Sunset Keys</em>
-        </h1>
-        <div class="actions">
-          <button class="green" id="start"><i data-icon="play"></i>Play</button>
-          <button id="daily"><i data-icon="day"></i>Daily Run</button>
+    <main id="home">
+      <div class="brand">
+        <div class="edition">CHICKEN CROSS <b>4.0</b></div>
+        <h1>CHICKEN<span>CROSS</span><em>Coastal Chaos</em></h1>
+      </div>
+      <div class="actions">
+        <div class="tabs">
+          <button class="active" id="classic">Classic</button
+          ><button id="adventure">Adventure</button
+          ><button id="chaos">Chaos</button>
+        </div>
+        <button class="primary" id="start">
+          <i data-icon="play"></i><span id="call">Play</span>
+        </button>
+        <div class="links">
+          <button id="garage"><i data-icon="bird"></i>Garage</button
+          ><button id="goals"><i data-icon="star"></i>Missions</button
+          ><button id="more"><i data-icon="day"></i>Challenges</button>
         </div>
       </div>
-      <div class="selector">
-        <button
-          id="prev"
-          aria-label="Previous character"
-          data-icon="left"
-        ></button>
-        <button id="name">Sunny</button>
-        <button
-          id="next"
-          aria-label="Next character"
-          data-icon="right"
-        ></button>
-      </div>
-      <div class="links">
-        <button id="flock"><i data-icon="bird"></i>Characters</button>
-        <button id="goals"><i data-icon="star"></i>Missions</button>
-      </div>
-    </section>
+    </main>
     <section id="hud" hidden>
-      <strong id="score">0</strong>
-      <div id="zone"></div>
+      <div class="points">
+        <strong id="score">0</strong><span id="combo"></span>
+        <div id="where"></div>
+      </div>
+      <div id="alert"></div>
+      <div id="praise" role="status"></div>
       <div id="hint"></div>
-      <div id="warning"></div>
+      <button id="power" hidden>Power</button>
+      <div id="pad" hidden>
+        <button data-dir="a">←</button><button data-dir="s">↓</button
+        ><button data-dir="w">↑</button><button data-dir="d">→</button>
+      </div>
     </section>
-    <div id="toast" role="status" hidden></div>
     <dialog>
       <button id="close" aria-label="Close">×</button>
       <div id="panel"></div>
     </dialog>
     <script type="module" src="game.mjs"></script>
+    <script async src="https://gc.zgo.at/count.js"
+      data-goatcounter="https://salacompany.goatcounter.com/count"></script>
   </body>
 </html>

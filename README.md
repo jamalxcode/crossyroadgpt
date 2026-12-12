@@ -1,6 +1,12 @@
-# Chicken Cross 3.1 • Sunset Keys
+# Chicken Cross 4.0 · Coastal Chaos
 
-[Play the preview](https://chickengpt.sala.company/) or [launch classic 2.0](https://chickengpt.sala.company/v2/).
+[Play](https://chickengpt.sala.company/) · [Controls and testing](v4/README.md) · [Version 4 release notes](v4/CHANGELOG.md)
+
+The homepage and /v4/ share game modules, local progress and preferences. Both include GoatCounter page views for salacompany. Serve the repository root with `python3 -m http.server 8000` to play locally. Keep the homepage HTML in sync with v4/index.html, retaining its base and manifest links. Both service workers use the cache version in v4/sw.js.
+
+## Legacy game · Chicken Cross 3.1 · Sunset Keys
+
+[Play 3.1](https://chickengpt.sala.company/v3.html) or [launch classic 2.0](https://chickengpt.sala.company/v2/).
 
 Hop across Sunset Keys, Amber Bay, Blue Harbor and Coral Point. Each new row scores one point. A new environment starts every 24 rows.
 
@@ -8,7 +14,7 @@ Hop across Sunset Keys, Amber Bay, Blue Harbor and Coral Point. Each new row sco
 
 ## Run locally
 
-From this directory run `python3 -m http.server 8000` and open [the game](http://localhost:8000/). ES modules require an HTTP server. No build, package install or account is needed to play.
+From this directory run `python3 -m http.server 8000` and open [the game](http://localhost:8000/v3.html). ES modules require an HTTP server. No build, package install or account is needed to play.
 
 [Version 2.0](v2/index.html) is the original standalone file from commit `e490dee`. Open [the classic game locally](http://localhost:8000/v2/) to play it. The two versions keep separate saves.
 
@@ -34,7 +40,7 @@ You can queue one move while airborne. Wait on grass to time a gap. Cars change 
 - Simulation advances at 120 fixed steps per simulated second with a 100 ms catch-up cap. Collisions apply while grounded, including on landing. The route uses a bounded row cache and seeded 12-row sections.
 - Web Audio synthesizes everything locally. Browser sound begins after interaction. Local storage key `cc3` holds progress and preferences. Clearing site data removes saves. Storage failures leave the current session playable.
 - No analytics, external fonts, third-party requests or sign-in. See [Three.js MIT terms](THREE-LICENSE.txt) and [art credits](ART.md).
-- Serve the directory over HTTPS with JavaScript MIME types for .mjs and .js, including sw.js. Allow the first online visit to finish installing the service worker. Reload the same root URL offline. A browser can evict offline data. Bump the cache version in sw.js when changing cached files and close older tabs to activate updates.
+- Serve the directory over HTTPS with JavaScript MIME types for .mjs and .js, including sw.js. Allow the first online visit to finish installing the service worker. Reload /v3.html offline. A browser can evict offline data. Bump the cache version in v4/sw.js when changing cached files and close older tabs to activate updates.
 - GitHub Pages publishes main from the repository root at chickengpt.sala.company. Keep CNAME intact. The separate chicken.sala.company site remains independent. Browser saves are scoped to each hostname. Progress on the previous github.io address does not migrate to the new domain.
 
 ## Verification

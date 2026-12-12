@@ -1,4 +1,7 @@
-const version = "cc4-4.0.0";
+// The homepage imports this worker. Keep its cache separate from the /v4/ scope.
+const root = !!self.homepage;
+const prefix = root ? "cc-home-" : "cc4-";
+const version = prefix + "4.0.1";
 const core = [
   "./",
   "index.html",
@@ -41,16 +44,33 @@ const core = [
   "sim.mjs",
   "sound.mjs",
 ];
-const local = new Set(
-  core.map((name) => new URL(name, self.registration.scope).href),
-);
+const base = new URL(root ? "v4/" : "./", self.registration.scope);
+const local = new Set(core.map((name) => new URL(name, base).href));
+if (root) {
+  for (const path of self.homepage)
+    local.add(new URL(path, self.registration.scope).href);
+}
 self.oninstall = (e) =>
-  e.waitUntil(caches.open(version).then((cache) => cache.addAll(core)));
+  e.waitUntil(
+    caches
+      .open(version)
+      .then((cache) =>
+        cache
+          .addAll(
+            [...local].map((url) => new Request(url, { cache: "reload" })),
+          )
+          .then(() => self.skipWaiting()),
+      ),
+  );
 self.onactivate = (e) =>
   e.waitUntil(
     (async () => {
       for (const key of await caches.keys())
-        if (key.startsWith("cc4-") && key !== version) await caches.delete(key);
+        if (
+          (key.startsWith(prefix) && key !== version) ||
+          (root && key === "cc3-3.1.0")
+        )
+          await caches.delete(key);
       await self.clients.claim();
     })(),
   );

@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.1 · Coastal Chaos · 2026-12-12
+
+- Promoted version 4 to the homepage and added GoatCounter page views. Existing /v4/ saves and bookmarks still work.
+- Preserved Sunset Keys at /v3.html and version 2 at /v2/. See the [gameplay changes](v4/CHANGELOG.md).
+
 ## 3.1.0 • Sunset Keys • 2026-12-12
 
 - Set up the independent GitHub Pages preview on chickengpt.sala.company with enforced HTTPS.

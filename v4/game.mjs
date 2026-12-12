@@ -795,5 +795,7 @@ function frame(now) {
 totals();
 requestAnimationFrame(frame);
 if ("serviceWorker" in navigator)
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker
+    .register(new URL("./sw.js", location.href))
+    .catch(() => {});
 setTimeout(prepare, 350);

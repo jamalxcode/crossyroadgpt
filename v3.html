@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>Chicken Cross 3.1</title>
+    <meta name="theme-color" content="#191127" />
+    <meta
+      name="description"
+      content="Hop across four colorful worlds in Chicken Cross 3.1. Play arcade or try today's course offline."
+    />
+    <link rel="manifest" href="v3.webmanifest" />
+    <link rel="icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas aria-label="3D crossing course"></canvas>
+    <header>
+      <div class="stat" title="Best score">
+        <i data-icon="cup"></i><span id="record">0</span>
+      </div>
+      <div class="stat" title="Coins">
+        <i data-icon="coin"></i><span id="wallet">0</span>
+      </div>
+      <div class="space"></div>
+      <button id="audio" aria-label="Mute sound"></button>
+      <button id="help" aria-label="How to play">?</button>
+      <button
+        id="camera"
+        aria-label="Change camera"
+        hidden
+        data-icon="camera"
+      ></button>
+      <button id="pause" aria-label="Pause" hidden data-icon="pause"></button>
+    </header>
+    <section id="home">
+      <div class="main">
+        <h1>
+          <span>CHICKEN</span><span>CROSS</span><b>3.1</b><em>Sunset Keys</em>
+        </h1>
+        <div class="actions">
+          <button class="green" id="start"><i data-icon="play"></i>Play</button>
+          <button id="daily"><i data-icon="day"></i>Daily Run</button>
+        </div>
+      </div>
+      <div class="selector">
+        <button
+          id="prev"
+          aria-label="Previous character"
+          data-icon="left"
+        ></button>
+        <button id="name">Sunny</button>
+        <button
+          id="next"
+          aria-label="Next character"
+          data-icon="right"
+        ></button>
+      </div>
+      <div class="links">
+        <button id="flock"><i data-icon="bird"></i>Characters</button>
+        <button id="goals"><i data-icon="star"></i>Missions</button>
+      </div>
+    </section>
+    <section id="hud" hidden>
+      <strong id="score">0</strong>
+      <div id="zone"></div>
+      <div id="hint"></div>
+      <div id="warning"></div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <script type="module" src="game.mjs"></script>
+  </body>
+</html>

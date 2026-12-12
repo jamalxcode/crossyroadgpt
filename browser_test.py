@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     page=ctx.new_page()
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('request',lambda req: errors.append(req.url) if not req.url.startswith((url,"blob:"+url)) else None)
-    page.goto(url)
+    page.goto(url+'v3.html')
     def ready():
         page.wait_for_function('!!document.getElementById("daily").onclick')
         page.evaluate('document.fonts.ready')

@@ -1,6 +1,6 @@
-# Chicken Cross 4.0 · Trouble in Paradise
+# Chicken Cross 4.0 · Coastal Chaos
 
-[Play the preview](https://chickengpt.sala.company/v4/) · [3.1](https://chickengpt.sala.company/) · [2.0](https://chickengpt.sala.company/v2/)
+[Play Coastal Chaos](https://chickengpt.sala.company/) · [3.1](https://chickengpt.sala.company/v3.html) · [2.0](https://chickengpt.sala.company/v2/)
 
 ## Getting across
 
@@ -33,4 +33,4 @@ python3 v4/browser_test.py 3d
 
 Set CHROME to a Chromium executable to use an existing installation. The first two tests use Performance mode and stop the HTTP server before reloading offline. The third checks Cinematic rendering. Frame samples include browser and host overhead. Check actual phones for thermal throttling, audio unlock, safe areas, folding and high refresh behavior before promoting the preview.
 
-The separate service worker caches 40 resources on the first complete visit. Reload the exact /v4/ path for offline play. Bump the cc4 cache version when changing its assets. Saves use localStorage.cc4. Browser data clearing can remove both saves and cached files. No third-party runtime requests, account, analytics or tracking scripts.
+The separate service worker caches 40 resources on the first complete visit. Reload the exact /v4/ path for offline play. Bump the cc4 cache version when changing its assets. Saves use localStorage.cc4. Browser data clearing can remove both saves and cached files. The homepage and /v4/ use the same save. Both load GoatCounter asynchronously for page views. Scores and controls stay local. The tracker is excluded from the offline cache.
