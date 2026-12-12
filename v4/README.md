@@ -33,4 +33,14 @@ python3 v4/browser_test.py 3d
 
 Set CHROME to a Chromium executable to use an existing installation. The first two tests use Performance mode and stop the HTTP server before reloading offline. The third checks Cinematic rendering. Frame samples include browser and host overhead. Check actual phones for thermal throttling, audio unlock, safe areas, folding and high refresh behavior before promoting the preview.
 
-The separate service worker caches 40 resources on the first complete visit. Reload the exact /v4/ path for offline play. Bump the cc4 cache version when changing its assets. Saves use localStorage.cc4. Browser data clearing can remove both saves and cached files. The homepage and /v4/ use the same save. Both load GoatCounter asynchronously for page views. Scores and controls stay local. The tracker is excluded from the offline cache.
+The separate service worker caches 41 resources on the first complete visit. Reload the exact /v4/ path for offline play. Bump the cc4 cache version when changing its assets. Saves use localStorage.cc4. Browser data clearing can remove both saves and cached files. The homepage and /v4/ use the same save.
+
+## Analytics
+
+The homepage and /v4/ load a local module, counter.mjs, independently of gameplay. The module sends a page view when the document becomes visible. Only chickengpt.sala.company is enabled. Filter the shared GoatCounter Pages report by `chickengpt.sala.company`. The original chicken.sala.company uses a separate prefix.
+
+- The first hop in a run sends `run-start`, `mode/<mode>` and `character/<name>` under `chickengpt.sala.company/event/`. Pausing and resuming do not start a new run.
+- Defeats send `death/<cause>`. Completed Adventure routes send `stage-clear/<number>`. Both send `score/<range>` for points, `run-rows/<range>` for distance and `achievement/<name>` for each newly earned award. Quitting from Pause does not bank a result.
+- Score and distance ranges are 0-9, 10-24, 25-49, 50-99, 100-149, 150-199 and 200+. The game sends no exact scores, saved games, course codes or player identifiers.
+- The module sends requests to salacompany.goatcounter.com/count using sendBeacon with an image fallback. It includes screen width and flags WebDriver requests as automated. It skips offline play, Global Privacy Control and browsers opted out through [the toggle](https://chickengpt.sala.company/#toggle-goatcounter). Network filters may block delivery. No analytics requests are cached or replayed after offline play.
+- Run `python3 v4/counter_test.py` with Playwright WebKit installed. It intercepts the requests locally and checks both entry points, fallback delivery, retries, opt-out and blocked analytics without sending hits to the live dashboard.

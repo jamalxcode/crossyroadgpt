@@ -2,7 +2,7 @@
 
 [Play](https://chickengpt.sala.company/) · [Controls and testing](v4/README.md) · [Version 4 release notes](v4/CHANGELOG.md)
 
-The homepage and /v4/ share game modules, local progress and preferences. Both include GoatCounter page views for salacompany. Serve the repository root with `python3 -m http.server 8000` to play locally. Keep the homepage HTML in sync with v4/index.html, retaining its base and manifest links. Both service workers use the cache version in v4/sw.js.
+The homepage and /v4/ share game modules, local progress and preferences. Both send page views and grouped gameplay events directly to the Sala GoatCounter dashboard. See [event names and opt-out](v4/README.md#analytics). Serve the repository root with `python3 -m http.server 8000` to play locally. Keep the homepage HTML in sync with v4/index.html, retaining its base and manifest links. Both service workers use the cache version in v4/sw.js.
 
 ## Legacy game · Chicken Cross 3.1 · Sunset Keys
 

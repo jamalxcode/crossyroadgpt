@@ -1,4 +1,9 @@
 # Changelog
+
+## 4.0.3 · 12 December 2026
+
+- Replaced the external tracking script with a local, optional GoatCounter module for version 4. Added hostname-prefixed gameplay events, grouped results, opt-out checks and offline tests.
+
 ## 4.0.2 · 12 December 2026
 
 - Include the hostname in GoatCounter page paths so the shared Sala dashboard distinguishes the game from other homepages. Refresh cached game pages on upgrade.

@@ -415,6 +415,18 @@ function praise(text) {
   until = run.age + 1.15;
 }
 function signal(k) {
+  if (k === "hop" && !run.hasHopped) {
+    run.hasHopped = true;
+    window.dispatchEvent(
+      new CustomEvent("cc:start", {
+        detail: {
+          key: config.key,
+          character: cast[run.id][0],
+          stage: run.stage,
+        },
+      }),
+    );
+  }
   if (
     [
       "coin",
@@ -484,6 +496,18 @@ function bank() {
       data.awards.push(name);
     }
   save();
+  window.dispatchEvent(
+    new CustomEvent("cc:finish", {
+      detail: {
+        dead: r.dead,
+        won: r.won,
+        stage: r.stage,
+        score: r.score,
+        points: r.points,
+        reward: r.reward,
+      },
+    }),
+  );
 }
 function result() {
   const r = run;
