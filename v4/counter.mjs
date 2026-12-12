@@ -2,7 +2,7 @@
 const endpoint = "https://salacompany.goatcounter.com/count";
 const host = "chickengpt.sala.company";
 const pending = [];
-let timer;
+let draining = false;
 function allowed() {
   try {
     return (
@@ -17,7 +17,7 @@ function allowed() {
     return false;
   }
 }
-function send(name) {
+async function send(name) {
   if (!allowed()) return;
   try {
     const query = new URLSearchParams({
@@ -30,6 +30,19 @@ function send(name) {
     // Preserve count.js's WebDriver flag so automated checks can be filtered.
     if (navigator.webdriver) query.set("b", "153");
     const url = endpoint + "?" + query;
+    // Wait for each event response before starting the next. Parallel beacons
+    // can reach GoatCounter together even when the browser schedules them apart.
+    if (name && typeof fetch === "function") {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        credentials: "omit",
+        keepalive: true,
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout?.(15000),
+      });
+      return;
+    }
     try {
       if (navigator.sendBeacon?.(url)) return;
     } catch {}
@@ -41,18 +54,22 @@ function send(name) {
   }
 }
 // Spread bursts (e.g. death, score and multiple awards) across requests.
-function drain() {
-  if (!pending.length) {
-    timer = undefined;
-    return;
+async function drain() {
+  if (draining) return;
+  draining = true;
+  try {
+    while (pending.length) {
+      await send(pending.shift());
+      await new Promise((resolve) => setTimeout(resolve, 650));
+    }
+  } finally {
+    draining = false;
   }
-  send(pending.shift());
-  timer = setTimeout(drain, 350);
 }
 function hit(...names) {
   if (!allowed()) return;
   pending.push(...names);
-  if (timer === undefined) drain();
+  void drain();
 }
 function bucket(n) {
   const limits = [0, 10, 25, 50, 100, 150, 200];
@@ -108,9 +125,8 @@ if (typeof window !== "undefined") {
   window.addEventListener("offline", () => {
     pending.length = 0;
   });
+  // Do not burst queued events on exit, or replay them from a restored tab.
   window.addEventListener("pagehide", () => {
-    clearTimeout(timer);
-    timer = undefined;
-    for (const name of pending.splice(0)) send(name);
+    pending.length = 0;
   });
 }

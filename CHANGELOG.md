@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.4 · 12 December 2026
+
+- Serialize gameplay events and pace delivery to reduce rate limiting on short runs.
+
 ## 4.0.3 · 12 December 2026
 
 - Replaced the external tracking script with a local, optional GoatCounter module for version 4. Added hostname-prefixed gameplay events, grouped results, opt-out checks and offline tests.

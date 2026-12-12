@@ -48,13 +48,17 @@ def exercise(browser, path, transport):
     page.wait_for_selector('#retry',timeout=20000)
     page.click('#retry')
     page.keyboard.press('w')
-    page.wait_for_timeout(1800)
+    for _ in range(70):
+        if len(hits) == 11 or transport in ['blocked', 'optout']:
+            break
+        page.wait_for_timeout(100)
+    page.wait_for_timeout(800)
     assert not unexpected, unexpected
     start = ['run-start', 'mode/classic', 'character/sunny']
     end = ['death/car', 'run-rows/0-9', 'score/0-9', 'achievement/first-flight']
     method = 'GET' if transport == 'fallback' else 'POST'
     expected = [(method, host + path, 'false')]
-    expected.extend((method, host + '/event/' + name, 'true') for name in start + end + start)
+    expected.extend(("POST", host + '/event/' + name, 'true') for name in start + end + start)
     if transport in ['blocked', 'optout']:
         expected = []
     assert hits == expected, hits

@@ -1,7 +1,7 @@
 // The homepage imports this worker. Keep its cache separate from the /v4/ scope.
 const root = !!self.homepage;
 const prefix = root ? "cc-home-" : "cc4-";
-const version = prefix + "4.0.3";
+const version = prefix + "4.0.4";
 const core = [
   "./",
   "index.html",
