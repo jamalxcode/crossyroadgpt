@@ -1,0 +1,12 @@
+{
+  "name": "Chicken Cross 3.0",
+  "short_name": "Chicken Cross",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#61cbff",
+  "theme_color": "#61cbff",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "small.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
