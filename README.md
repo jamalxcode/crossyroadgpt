@@ -1,6 +1,8 @@
-# Chicken Cross 3.0
+# Chicken Cross 3.1 • Sunset Keys
 
-Hop across Clover Hills, Maple Valley, Frost Peak and Cactus Creek. Each new row scores one point. A new environment starts every 24 rows.
+[Play the preview](https://chickengpt.sala.company/) or [launch classic 2.0](https://chickengpt.sala.company/v2/).
+
+Hop across Sunset Keys, Amber Bay, Blue Harbor and Coral Point. Each new row scores one point. A new environment starts every 24 rows.
 
 ![Sunny on the title screen](docs/title.jpg)
 
@@ -28,12 +30,12 @@ You can queue one move while airborne. Wait on grass to time a gap. Cars change 
 
 ## Runtime and privacy
 
-- The local Three.js r160 module renders procedural geometry, directional shadows and hemisphere lighting. Shared meshes batch repeated objects. The renderer reduces resolution and then shadow cost when frames take too long.
+- Three.js r160 renders a rigged hen, instanced glTF models, environment reflections, wet roads and animated light effects. The chase camera uses perspective. Switch to overhead for an orthographic view. On slow frames the renderer steps down resolution, lighting and geometry detail. WebGL is required for 3.1.
 - Simulation advances at 120 fixed steps per simulated second with a 100 ms catch-up cap. Collisions apply while grounded, including on landing. The route uses a bounded row cache and seeded 12-row sections.
 - Web Audio synthesizes everything locally. Browser sound begins after interaction. Local storage key `cc3` holds progress and preferences. Clearing site data removes saves. Storage failures leave the current session playable.
-- No analytics, external fonts, third-party requests or sign-in. See [Three.js MIT terms](THREE-LICENSE.txt) and [Lilita One font license](FONT-LICENSE.txt).
+- No analytics, external fonts, third-party requests or sign-in. See [Three.js MIT terms](THREE-LICENSE.txt) and [art credits](ART.md).
 - Serve the directory over HTTPS with JavaScript MIME types for .mjs and .js, including sw.js. Allow the first online visit to finish installing the service worker. Reload the same root URL offline. A browser can evict offline data. Bump the cache version in sw.js when changing cached files and close older tabs to activate updates.
-- The repository and the separately observed chicken.sala.company site had different source trees at review time. This release does not configure hosting or DNS. Serve from a dedicated site or path so the service worker scope covers only this game.
+- GitHub Pages publishes main from the repository root at chickengpt.sala.company. Keep CNAME intact. The separate chicken.sala.company site remains independent. Browser saves are scoped to each hostname. Progress on the previous github.io address does not migrate to the new domain.
 
 ## Verification
 

@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     ctx=b.new_context(has_touch=True,is_mobile=True,viewport=dict(width=390,height=844))
     page=ctx.new_page()
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.on('request',lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
+    page.on('request',lambda req: errors.append(req.url) if not req.url.startswith((url,"blob:"+url)) else None)
     page.goto(url)
     def ready():
         page.wait_for_function('!!document.getElementById("daily").onclick')
@@ -51,6 +51,7 @@ with sync_playwright() as pw:
     page.keyboard.press('p')
     assert page.locator('#resume').is_visible()
     click('resume')
+    page.evaluate("async()=>{for(let i=0;i<18;i++)await new Promise(requestAnimationFrame)}")
     times=page.evaluate("""async()=>{let samples=[];for(let i=0;i<12;i++)samples.push(await new Promise(requestAnimationFrame));return samples}""")
     print('software rendering ms/frame',round((times[-1]-times[0])/11,1),flush=True)
     page.keyboard.press('ArrowUp')
@@ -65,7 +66,7 @@ with sync_playwright() as pw:
     click('flock');click('bird1')
     assert page.inner_text('#wallet')=='3'
     page.reload();ready()
-    assert page.inner_text('#name')=='Pepper'
+    assert page.text_content('#name')=='Pepper'
     click('start')
     page.keyboard.press('w')
     page.wait_for_function('document.getElementById("score").textContent==="1"')

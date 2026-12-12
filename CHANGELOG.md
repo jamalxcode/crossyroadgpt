@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 • Sunset Keys • 2026-12-12
+
+- Set up the independent GitHub Pages preview on chickengpt.sala.company with enforced HTTPS.
+- Added an original tropical sunset backdrop and typography, a moving 3D hen with idle and walking animation, and a perspective chase camera with overhead toggle.
+- Swapped geometric traffic for six textured vehicle models, with pools of headlight and taillight glow and pulsing patrol lights. Added photo-based surfaces and moving water normals.
+- Built palm trees, a diesel freight train and river logs in Blender. Added roadside lamps, hydrants and shrubs.
+- Added view culling, adaptive geometry detail and complete offline asset caching. The 3.0 game rules, save key, coin prices and UTC seeds remain intact.
+
 ## 3.0.0 • 2026-12-12
 
 - Rebuilt the game with real WebGL depth, instanced 3D geometry, dynamic shadows, two cameras and animated birds.

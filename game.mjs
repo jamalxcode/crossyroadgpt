@@ -448,6 +448,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+document.body.classList.add("ready");
 ui();
 requestAnimationFrame(frame);
 if ("serviceWorker" in navigator)

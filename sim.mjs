@@ -1,9 +1,4 @@
-export const zones = [
-  "Clover Hills",
-  "Maple Valley",
-  "Frost Peak",
-  "Cactus Creek",
-];
+export const zones = ["Sunset Keys", "Amber Bay", "Blue Harbor", "Coral Point"];
 export const mod = (a, b) => ((a % b) + b) % b;
 export function random(seed) {
   return () => {

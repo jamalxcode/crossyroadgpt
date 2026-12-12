@@ -1,3 +1,11 @@
+# Chicken Cross 3.1 verification
+
+The 12 December 2026 rerun passed in headless Chromium with SwiftShader and Linux WebKit. Both ran the nine menu sizes, scene and input checks, purchases and reloads described below. Offline checks used a stopped server. The origin check accepts same-origin blob URLs for textures decoded from local GLBs. The save check reads the stored character label before CSS capitalization.
+
+For this release we added an 18-frame warm-up before the short 11-interval measurement at 760×820. WebKit averaged 35.3 ms per frame. Chromium with software rendering was very slow at 456 ms per frame, even with adaptive quality. These measurements include neither physical phone testing nor a hardware GPU benchmark. A hardware-accelerated WebGL browser is recommended. The six low-detail vehicle meshes use about 1,890 triangles each, down from 9,000. The camera toggle switches between perspective and overhead views.
+
+The Node suite passed again with 24,000 lane checks and four 120-row routes. The physical checks listed below remain open.
+
 # Chicken Cross 3.0 verification
 
 Tested on 12 December 2026 in a Linux environment.
