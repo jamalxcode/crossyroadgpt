@@ -1,4 +1,7 @@
 # Changelog
+## 4.0.2 · 12 December 2026
+
+- Include the hostname in GoatCounter page paths so the shared Sala dashboard distinguishes the game from other homepages. Refresh cached game pages on upgrade.
 
 ## 4.0.1 · Coastal Chaos · 2026-12-12
 

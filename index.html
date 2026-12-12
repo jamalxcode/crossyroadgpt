@@ -88,6 +88,12 @@
       <div id="panel"></div>
     </dialog>
     <script type="module" src="game.mjs"></script>
+    <script>
+      // The shared Sala dashboard groups page views by path across domains.
+      window.goatcounter = {
+        path: () => location.hostname + location.pathname,
+      };
+    </script>
     <script async src="https://gc.zgo.at/count.js"
       data-goatcounter="https://salacompany.goatcounter.com/count"></script>
   </body>
