@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.5 · 12 December 2026
+
+- Use the official asynchronous GoatCounter script for hostname-prefixed page views. Limit the local module to paced gameplay events to avoid duplicate page views.
+
 ## 4.0.4 · 12 December 2026
 
 - Serialize gameplay events and pace delivery to reduce rate limiting on short runs.

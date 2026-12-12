@@ -87,6 +87,17 @@
       <button id="close" aria-label="Close">×</button>
       <div id="panel"></div>
     </dialog>
+    <script>
+      // Prefix shared-dashboard paths while letting count.js own the page view.
+      window.goatcounter = {
+        path: () => location.hostname + location.pathname,
+        no_events: true,
+        no_onload: location.hostname !== "chickengpt.sala.company" ||
+          navigator.globalPrivacyControl === true || navigator.onLine === false,
+      };
+    </script>
+    <script data-goatcounter="https://salacompany.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
     <script type="module" src="counter.mjs"></script>
     <script type="module" src="game.mjs"></script>
   </body>

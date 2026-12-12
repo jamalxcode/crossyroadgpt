@@ -46,7 +46,7 @@ with sync_playwright() as p:
  t.mouse.move(130,410);t.mouse.down();t.mouse.move(130,310);t.mouse.up()
  t.wait_for_function("document.querySelector('#score').textContent=='1'")
  t.tap('#pause');t.tap('#leave')
- print('cache',t.evaluate('navigator.serviceWorker.ready.then(async()=>[await caches.keys(),(await (await caches.open("cc4-4.0.4")).keys()).length])'))
+ print('cache',t.evaluate('navigator.serviceWorker.ready.then(async()=>[await caches.keys(),(await (await caches.open("cc4-4.0.5")).keys()).length])'))
  server.terminate();server.wait();t.reload();t.wait_for_function("!!document.querySelector('#start').onclick");t.tap('#start');t.tap('[data-dir=w]');t.wait_for_function("document.querySelector('#score').textContent=='1'")
  print('Offline OK');assert not errors
  b.close()

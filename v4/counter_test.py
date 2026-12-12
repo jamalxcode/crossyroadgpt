@@ -13,12 +13,18 @@ def exercise(browser, path, transport):
     page = browser.new_page(service_workers='block', viewport=dict(width=390, height=844))
     hits = []
     unexpected = []
+    scripts = []
 
     def intercept(route):
         url = route.request.url
+        if url == 'https://gc.zgo.at/count.js':
+            scripts.append(url)
+            if transport == 'blocked':
+                return route.abort()
+            return route.continue_()
         if url.startswith(endpoint + '?'):
             q = parse_qs(urlsplit(url).query)
-            hits.append((route.request.method, q['p'][0], q['e'][0]))
+            hits.append((route.request.method, q['p'][0], q.get('e',['false'])[0]))
             return route.fulfill(status=200, body='')
         if not url.startswith(origin + '/'):
             unexpected.append(url)
@@ -53,6 +59,7 @@ def exercise(browser, path, transport):
             break
         page.wait_for_timeout(100)
     page.wait_for_timeout(800)
+    assert len(scripts) == 1, scripts
     assert not unexpected, unexpected
     start = ['run-start', 'mode/classic', 'character/sunny']
     end = ['death/car', 'run-rows/0-9', 'score/0-9', 'achievement/first-flight']
@@ -61,7 +68,7 @@ def exercise(browser, path, transport):
     expected.extend(("POST", host + '/event/' + name, 'true') for name in start + end + start)
     if transport in ['blocked', 'optout']:
         expected = []
-    assert hits == expected, hits
+    assert sorted(hits) == sorted(expected), hits
     print(path, transport, len(hits), 'verified')
     page.close()
 
